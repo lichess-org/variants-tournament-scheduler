@@ -114,32 +114,35 @@
   };
 </script>
 
-<h2>Edit <a href="https://lichess.org/tournament/{arena.id}">arena</a></h2>
+<div class="editor-shell">
+  <h2 class="editor-title">
+    Edit <a href="https://lichess.org/tournament/{arena.id}">arena</a>
+  </h2>
 
-<form bind:this={form}>
-  <table class="form-table">
-    <tr>
+  <form bind:this={form} class="editor-form">
+    <table class="form-table editor-table">
+      <tr class="row-full">
       <td>Team:</td>
       <td>
         <a href="https://lichess.org/team/{team}" target="_blank">{team}</a>
       </td>
     </tr>
-    <tr>
+    <tr class="row-full">
       <td>Name:</td>
       <td>
         <input type="text" bind:value={name} maxlength="30" required />
         {isTeamBattle ? 'Team Battle' : 'Arena'}
       </td>
     </tr>
-    <tr>
+    <tr class="row-full">
       <td>Description:<br />(optional)</td>
       <td><textarea cols="30" rows="5" bind:value={description} /></td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Start (UTC):</td>
       <td><input type="datetime-local" bind:value={startTime} /></td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Initial clock:</td>
       <td>
         <select bind:value={clock} required>
@@ -150,7 +153,7 @@
         minute(s)
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Increment:</td>
       <td>
         <select bind:value={increment} required>
@@ -161,7 +164,7 @@
         second(s)
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Duration:</td>
       <td>
         <select bind:value={minutes} required>
@@ -172,7 +175,7 @@
         minute(s)
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Variant:</td>
       <td>
         <select bind:value={variant}>
@@ -182,27 +185,27 @@
         </select>
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Rated:</td>
       <td><input type="checkbox" bind:checked={rated} /></td>
     </tr>
     {#if variant === 'standard'}
-      <tr>
+      <tr class="row-full">
         <td>FEN (optional):</td>
         <td>
           <input type="text" name="position" size="60" bind:value={position} />
         </td>
       </tr>
     {/if}
-    <tr>
+    <tr class="compact-row">
       <td>Berserkable:</td>
       <td><input type="checkbox" bind:checked={berserkable} /></td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Streakable:</td>
       <td><input type="checkbox" bind:checked={streakable} /></td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Min rating:</td>
       <td>
         <input type="checkbox" bind:checked={minRatingEnabled} />
@@ -216,7 +219,7 @@
         />
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Max rating:</td>
       <td>
         <input type="checkbox" bind:checked={maxRatingEnabled} />
@@ -230,7 +233,7 @@
         />
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Min rated games:</td>
       <td>
         <input type="checkbox" bind:checked={minGamesEnabled} />
@@ -244,7 +247,7 @@
         />
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Min account age:</td>
       <td>
         <select bind:value={minAccountAgeInDays}>
@@ -263,19 +266,19 @@
         </select>
       </td>
     </tr>
-    <tr>
+    <tr class="compact-row">
       <td>Allow Bots:</td>
       <td><input type="checkbox" bind:checked={allowBots} /></td>
     </tr>
     {#if isTeamBattle}
-      <tr>
+      <tr class="row-full">
         <td>Teams:</td>
         <td>
           <small>(one per line, first part must be the team id)</small><br />
           <textarea cols="30" rows="5" bind:value={teamBattleTeams} required />
         </td>
       </tr>
-      <tr>
+      <tr class="compact-row">
         <td>Leaders:</td>
         <td>
           <input
@@ -289,7 +292,7 @@
         </td>
       </tr>
     {/if}
-    <tr>
+    <tr class="row-full">
       <td> Message: </td>
       <td>
         <input type="checkbox" bind:checked={msgEnabled} />
@@ -300,12 +303,12 @@
     </tr>
     {#if msgEnabled}
       {#if tokenUser}
-        <tr>
+        <tr class="row-full">
           <td>Sender:</td>
           <td><a href={`${LICHESS_HOST}/@/${tokenUser}`}>@{tokenUser}</a></td>
         </tr>
       {:else}
-        <tr>
+        <tr class="row-full">
           <td />
           <td>
             <span class="error">
@@ -317,7 +320,7 @@
           </td>
         </tr>
       {/if}
-      <tr>
+      <tr class="row-full">
         <td />
         <td>
           <input
@@ -341,7 +344,13 @@
       </tr>
     {/if}
   </table>
-  <br />
-  <button type="button" on:click={handleSave}>Save</button>
-  <button type="button" on:click={gotoIndex}>Cancel</button>
-</form>
+    <div class="editor-actions">
+      <button type="button" class="primary-action" on:click={handleSave}>
+        Save
+      </button>
+      <button type="button" class="secondary-action" on:click={gotoIndex}>
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

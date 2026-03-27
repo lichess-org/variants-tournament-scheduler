@@ -162,17 +162,18 @@
   };
 </script>
 
-<h2>{create ? 'Create' : 'Edit'} schedule</h2>
+<div class="editor-shell">
+  <h2 class="editor-title">{create ? 'Create' : 'Edit'} schedule</h2>
 
-<form bind:this={form}>
-  <table class="form-table">
-    <tr>
+  <form bind:this={form} class="editor-form">
+    <table class="form-table editor-table editor-table--intro">
+      <tr class="row-full">
       <td>Team:</td>
       <td>
         <a href="https://lichess.org/team/{team}" target="_blank">{team}</a>
       </td>
     </tr>
-    <tr>
+    <tr class="row-full">
       <td>Name:</td>
       <td>
         <input type="text" bind:value={name} size="50" required />
@@ -201,7 +202,7 @@
         </small>
       </td>
     </tr>
-    <tr>
+    <tr class="row-full">
       <td>Description:<br />(optional)</td>
       <td>
         <textarea cols="50" rows="10" bind:value={description} />
@@ -218,235 +219,269 @@
         </small>
       </td>
     </tr>
-    <tr>
-      <td>Initial clock:</td>
-      <td>
-        <select bind:value={clock} required>
-          {#each [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
-            <option value={x}>{x}</option>
-          {/each}
-        </select>
-        minute(s)
-      </td>
-    </tr>
-    <tr>
-      <td>Increment:</td>
-      <td>
-        <select bind:value={increment} required>
-          {#each [0, 1, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
-            <option value={x}>{x}</option>
-          {/each}
-        </select>
-        second(s)
-      </td>
-    </tr>
-    <tr>
-      <td>Duration:</td>
-      <td>
-        <select bind:value={minutes} required>
-          {#each [20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 110, 120, 150, 180, 210, 240, 270, 300, 330, 360, 420, 480, 540, 600, 720] as x}
-            <option value={x}>{x}</option>
-          {/each}
-        </select>
-        minute(s)
-      </td>
-    </tr>
-    <tr>
-      <td>Variant:</td>
-      <td>
-        <select bind:value={variant}>
-          {#each Object.entries(VARIANT_NAMES) as [key, name]}
-            <option value={key}>{name}</option>
-          {/each}
-        </select>
-      </td>
-    </tr>
-    <tr>
-      <td>Rated:</td>
-      <td><input type="checkbox" bind:checked={rated} /></td>
-    </tr>
-    {#if variant === 'standard'}
-      <tr>
-        <td>FEN (optional):</td>
-        <td>
-          <input type="text" name="position" size="60" bind:value={position} />
-        </td>
-      </tr>
-    {/if}
-    <tr>
-      <td>Berserkable:</td>
-      <td><input type="checkbox" bind:checked={berserkable} /></td>
-    </tr>
-    <tr>
-      <td>Streakable:</td>
-      <td><input type="checkbox" bind:checked={streakable} /></td>
-    </tr>
-    <tr>
-      <td>Min rating:</td>
-      <td>
-        <input type="checkbox" bind:checked={minRatingEnabled} />
-        <input
-          type="number"
-          min="600"
-          max="3000"
-          step="1"
-          disabled={!minRatingEnabled}
-          bind:value={minRating}
-        />
-      </td>
-    </tr>
-    <tr>
-      <td>Max rating:</td>
-      <td>
-        <input type="checkbox" bind:checked={maxRatingEnabled} />
-        <input
-          type="number"
-          min="600"
-          max="3000"
-          step="1"
-          disabled={!maxRatingEnabled}
-          bind:value={maxRating}
-        />
-      </td>
-    </tr>
-    <tr>
-      <td>Min rated games:</td>
-      <td>
-        <input type="checkbox" bind:checked={minGamesEnabled} />
-        <input
-          type="number"
-          min="0"
-          max="9999"
-          step="1"
-          disabled={!minGamesEnabled}
-          bind:value={minGames}
-        />
-      </td>
-    </tr>
-    <tr>
-      <td>Min account age:</td>
-      <td>
-        <select bind:value={minAccountAgeInDays}>
-          <option value={0}>0 days / No restriction</option>
-          <option value={1}>1 day</option>
-          <option value={3}>3 days</option>
-          <option value={7}>1 week (7 days)</option>
-          <option value={14}>2 weeks (14 days)</option>
-          <option value={30}>1 month (30 days)</option>
-          <option value={60}>2 months (60 days)</option>
-          <option value={90}>3 months (90 days)</option>
-          <option value={180}>6 months (180 days)</option>
-          <option value={365}>1 year (365 days)</option>
-          <option value={365 * 2}>2 years (730 days)</option>
-          <option value={365 * 3}>3 years (1095 days)</option>
-        </select>
-      </td>
-    </tr>
-    <tr>
-      <td>Allow Bots:</td>
-      <td><input type="checkbox" bind:checked={allowBots} /></td>
-    </tr>
-    <tr>
-      <td>Schedule:</td>
-      <td>
-        <select bind:value={scheduleDay} required>
-          {#each SCHEDULE_NAMES as s, i}
-            <option value={i}>{s}</option>
-          {/each}
-        </select>
-        {#if scheduleDay > 7 && scheduleDay < 11}
-          <input
-            type="number"
-            min="1"
-            max="999"
-            step="1"
-            bind:value={scheduleStep}
-            required
-          />
-        {/if}
-        {#if scheduleDay === 11}
-          <select bind:value={scheduleWeekdayOrdinal} required>
-            <option value={0}>First</option>
-            <option value={1}>Second</option>
-            <option value={2}>Third</option>
-            <option value={3}>Fourth</option>
-            <option value={4}>Last</option>
-          </select>
-          <select bind:value={scheduleWeekday} required>
-            <option value={0}>Monday</option>
-            <option value={1}>Tuesday</option>
-            <option value={2}>Wednesday</option>
-            <option value={3}>Thursday</option>
-            <option value={4}>Friday</option>
-            <option value={5}>Saturday</option>
-            <option value={6}>Sunday</option>
-          </select>
-        {/if}
-      </td>
-    </tr>
-    <tr>
-      <td>Time (UTC):</td>
-      <td><input type="time" bind:value={scheduleTime} required /></td>
-    </tr>
-    <tr>
-      <td
-        >{scheduleDay < 8 || scheduleDay >= 11
-          ? 'Schedule start'
-          : 'Starting from'}:</td
-      >
-      <td>
-        {#if scheduleDay < 8 || scheduleDay >= 11}
-          <input type="checkbox" bind:checked={scheduleStartEnabled} />
-        {/if}
-        <input
-          type="date"
-          disabled={!scheduleStartEnabled &&
-            (scheduleDay < 8 || scheduleDay >= 11)}
-          bind:value={scheduleStart}
-          required={scheduleDay > 7 && scheduleDay < 11}
-        />
-        {#if scheduleDay < 8 || scheduleDay >= 11}
-          <small>
-            (if enabled, only schedule tournaments that will start on this day
-            or later)
-          </small>
-        {/if}
-      </td>
-    </tr>
-    <tr>
-      <td>Schedule end:</td>
-      <td>
-        <input type="checkbox" bind:checked={scheduleEndEnabled} />
-        <input
-          type="date"
-          disabled={!scheduleEndEnabled}
-          bind:value={scheduleEnd}
-        />
-        <small>
-          (if enabled, only schedule tournaments that will start on this day or
-          earlier)
-        </small>
-      </td>
-    </tr>
-    <tr>
-      <td>Create:</td>
-      <td>
-        <input
-          type="number"
-          min="1"
-          max="1000"
-          step="1"
-          bind:value={daysInAdvance}
-          required
-        /> day(s) before start
-      </td>
-    </tr>
-    <tr>
+    </table>
+
+    <div class="editor-groups">
+      <div class="editor-group">
+          <div class="editor-group__title">Time control</div>
+          <div class="editor-group__grid editor-group__grid--3">
+            <div class="editor-field">
+              <div class="editor-field__label">Initial clock</div>
+              <div class="editor-inline">
+                <select bind:value={clock} required>
+                  {#each [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
+                    <option value={x}>{x}</option>
+                  {/each}
+                </select>
+                <span>minute(s)</span>
+              </div>
+            </div>
+            <div class="editor-field">
+              <div class="editor-field__label">Increment</div>
+              <div class="editor-inline">
+                <select bind:value={increment} required>
+                  {#each [0, 1, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
+                    <option value={x}>{x}</option>
+                  {/each}
+                </select>
+                <span>second(s)</span>
+              </div>
+            </div>
+            <div class="editor-field">
+              <div class="editor-field__label">Duration</div>
+              <div class="editor-inline">
+                <select bind:value={minutes} required>
+                  {#each [20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 110, 120, 150, 180, 210, 240, 270, 300, 330, 360, 420, 480, 540, 600, 720] as x}
+                    <option value={x}>{x}</option>
+                  {/each}
+                </select>
+                <span>minute(s)</span>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="editor-group">
+          <div class="editor-group__title">Format</div>
+          <div class="editor-group__grid editor-group__grid--2">
+            <div class="editor-field">
+              <div class="editor-field__label">Variant</div>
+              <select bind:value={variant}>
+                {#each Object.entries(VARIANT_NAMES) as [key, name]}
+                  <option value={key}>{name}</option>
+                {/each}
+              </select>
+            </div>
+            <div class="editor-field editor-field--toggles">
+              <div class="editor-field__label">Settings</div>
+              <div class="toggle-grid">
+                <label class="toggle-chip">
+                  <input type="checkbox" bind:checked={rated} />
+                  <span>Rated</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" bind:checked={berserkable} />
+                  <span>Berserkable</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" bind:checked={streakable} />
+                  <span>Streakable</span>
+                </label>
+              </div>
+            </div>
+            {#if variant === 'standard'}
+              <div class="editor-field editor-field--full">
+                <div class="editor-field__label">FEN (optional)</div>
+                <input
+                  type="text"
+                  name="position"
+                  size="60"
+                  bind:value={position}
+                />
+              </div>
+            {/if}
+          </div>
+      </div>
+      <div class="editor-group">
+          <div class="editor-group__title">Restrictions</div>
+          <div class="editor-group__grid editor-group__grid--2">
+            <div class="editor-field">
+              <div class="editor-field__label">Min rating</div>
+              <div class="editor-inline editor-inline--toggle">
+                <input type="checkbox" bind:checked={minRatingEnabled} />
+                <input
+                  type="number"
+                  min="600"
+                  max="3000"
+                  step="1"
+                  disabled={!minRatingEnabled}
+                  bind:value={minRating}
+                />
+              </div>
+            </div>
+            <div class="editor-field">
+              <div class="editor-field__label">Max rating</div>
+              <div class="editor-inline editor-inline--toggle">
+                <input type="checkbox" bind:checked={maxRatingEnabled} />
+                <input
+                  type="number"
+                  min="600"
+                  max="3000"
+                  step="1"
+                  disabled={!maxRatingEnabled}
+                  bind:value={maxRating}
+                />
+              </div>
+            </div>
+            <div class="editor-field">
+              <div class="editor-field__label">Min rated games</div>
+              <div class="editor-inline editor-inline--toggle">
+                <input type="checkbox" bind:checked={minGamesEnabled} />
+                <input
+                  type="number"
+                  min="0"
+                  max="9999"
+                  step="1"
+                  disabled={!minGamesEnabled}
+                  bind:value={minGames}
+                />
+              </div>
+            </div>
+            <div class="editor-field">
+              <div class="editor-field__label">Min account age</div>
+              <select bind:value={minAccountAgeInDays}>
+                <option value={0}>0 days / No restriction</option>
+                <option value={1}>1 day</option>
+                <option value={3}>3 days</option>
+                <option value={7}>1 week (7 days)</option>
+                <option value={14}>2 weeks (14 days)</option>
+                <option value={30}>1 month (30 days)</option>
+                <option value={60}>2 months (60 days)</option>
+                <option value={90}>3 months (90 days)</option>
+                <option value={180}>6 months (180 days)</option>
+                <option value={365}>1 year (365 days)</option>
+                <option value={365 * 2}>2 years (730 days)</option>
+                <option value={365 * 3}>3 years (1095 days)</option>
+              </select>
+            </div>
+            <div class="editor-field">
+              <div class="editor-field__label">Allow Bots</div>
+              <label class="toggle-chip">
+                <input type="checkbox" bind:checked={allowBots} />
+                <span>Allow Bots</span>
+              </label>
+            </div>
+          </div>
+      </div>
+      <div class="editor-group editor-group--schedule">
+          <div class="editor-group__title">Schedule</div>
+          <div class="editor-group__grid editor-group__grid--2">
+            <div class="editor-field editor-field--full editor-field--schedule-main">
+              <div class="editor-field__label">Schedule</div>
+              <div class="editor-inline editor-inline--wrap">
+                <select bind:value={scheduleDay} required>
+                  {#each SCHEDULE_NAMES as s, i}
+                    <option value={i}>{s}</option>
+                  {/each}
+                </select>
+                {#if scheduleDay > 7 && scheduleDay < 11}
+                  <input
+                    type="number"
+                    min="1"
+                    max="999"
+                    step="1"
+                    bind:value={scheduleStep}
+                    required
+                  />
+                {/if}
+                {#if scheduleDay === 11}
+                  <select bind:value={scheduleWeekdayOrdinal} required>
+                    <option value={0}>First</option>
+                    <option value={1}>Second</option>
+                    <option value={2}>Third</option>
+                    <option value={3}>Fourth</option>
+                    <option value={4}>Last</option>
+                  </select>
+                  <select bind:value={scheduleWeekday} required>
+                    <option value={0}>Monday</option>
+                    <option value={1}>Tuesday</option>
+                    <option value={2}>Wednesday</option>
+                    <option value={3}>Thursday</option>
+                    <option value={4}>Friday</option>
+                    <option value={5}>Saturday</option>
+                    <option value={6}>Sunday</option>
+                  </select>
+                {/if}
+              </div>
+            </div>
+            <div class="editor-field editor-field--schedule-time">
+              <div class="editor-field__label">Time (UTC)</div>
+              <input type="time" bind:value={scheduleTime} required />
+            </div>
+            <div class="editor-field editor-field--schedule-start">
+              <div class="editor-field__label">
+                {scheduleDay < 8 || scheduleDay >= 11
+                  ? 'Schedule start'
+                  : 'Starting from'}
+              </div>
+              <div class="editor-inline editor-inline--wrap">
+                {#if scheduleDay < 8 || scheduleDay >= 11}
+                  <input type="checkbox" bind:checked={scheduleStartEnabled} />
+                {/if}
+                <input
+                  type="date"
+                  disabled={!scheduleStartEnabled &&
+                    (scheduleDay < 8 || scheduleDay >= 11)}
+                  bind:value={scheduleStart}
+                  required={scheduleDay > 7 && scheduleDay < 11}
+                />
+              </div>
+              {#if scheduleDay < 8 || scheduleDay >= 11}
+                <small>
+                  (if enabled, only schedule tournaments that will start on this day
+                  or later)
+                </small>
+              {/if}
+            </div>
+            <div class="editor-field editor-field--schedule-end">
+              <div class="editor-field__label">Schedule end</div>
+              <div class="editor-inline editor-inline--wrap">
+                <input type="checkbox" bind:checked={scheduleEndEnabled} />
+                <input
+                  type="date"
+                  disabled={!scheduleEndEnabled}
+                  bind:value={scheduleEnd}
+                />
+              </div>
+              <small>
+                (if enabled, only schedule tournaments that will start on this day or
+                earlier)
+              </small>
+            </div>
+            <div class="editor-field editor-field--schedule-create">
+              <div class="editor-field__label">Create</div>
+              <div class="editor-inline">
+                <input
+                  type="number"
+                  min="1"
+                  max="1000"
+                  step="1"
+                  bind:value={daysInAdvance}
+                  required
+                />
+                <span>day(s) before start</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <table class="form-table editor-table editor-table--details">
+    <tr class="compact-row">
       <td>Team Battle:</td>
       <td><input type="checkbox" bind:checked={isTeamBattle} /></td>
     </tr>
     {#if isTeamBattle}
-      <tr>
+      <tr class="row-full">
         <td>Teams:</td>
         <td>
           <small
@@ -480,7 +515,7 @@
           {/if}
         </td>
       </tr>
-      <tr>
+      <tr class="compact-row">
         <td>Leaders:</td>
         <td>
           <input
@@ -494,7 +529,7 @@
         </td>
       </tr>
     {/if}
-    <tr>
+    <tr class="row-full editor-row-gap">
       <td> Message: </td>
       <td>
         <input type="checkbox" bind:checked={msgEnabled} />
@@ -505,12 +540,12 @@
     </tr>
     {#if msgEnabled}
       {#if tokenUser}
-        <tr>
+        <tr class="row-full">
           <td>Sender:</td>
           <td><a href={`${LICHESS_HOST}/@/${tokenUser}`}>@{tokenUser}</a></td>
         </tr>
       {:else}
-        <tr>
+        <tr class="row-full">
           <td />
           <td>
             <span class="error">
@@ -522,7 +557,7 @@
           </td>
         </tr>
       {/if}
-      <tr>
+      <tr class="row-full">
         <td />
         <td>
           <input
@@ -545,8 +580,8 @@
   </table>
   {#if !create}
     <hr />
-    <table class="form-table">
-      <tr>
+    <table class="form-table editor-table editor-table--secondary">
+      <tr class="row-full">
         <td>Update already created tournaments:</td>
         <td>
           <input type="checkbox" bind:checked={updateCreated} />
@@ -554,15 +589,13 @@
       </tr>
     </table>
   {/if}
-  <br />
-  <button type="button" on:click={handleSave}>
-    {create ? 'Create' : 'Save'}
-  </button>
-  <button type="button" on:click={gotoIndex}>Cancel</button>
-</form>
-
-<style>
-  td {
-    padding-bottom: 8px;
-  }
-</style>
+    <div class="editor-actions">
+      <button type="button" class="primary-action" on:click={handleSave}>
+        {create ? 'Create' : 'Save'}
+      </button>
+      <button type="button" class="secondary-action" on:click={gotoIndex}>
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

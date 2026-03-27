@@ -112,25 +112,58 @@
 </script>
 
 <Modal>
-  <a href="#" on:click={() => router?.gotoIndex()}>
-    <h1>Lichess Tournament Scheduler</h1>
-  </a>
+  <div class="app-shell">
+    <header class="topbar">
+      <button
+        type="button"
+        class="brand"
+        on:click={() => router?.gotoIndex()}
+      >
+        <span class="brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="presentation">
+            <path
+              d="M8 4h8v2h3v3c0 3.2-2.4 5.8-5.5 6.1A4.5 4.5 0 0 1 12 18.8V20h4v2H8v-2h4v-1.2a4.5 4.5 0 0 1-1.5-3.6C7.4 14.8 5 12.2 5 9V6h3V4Zm0 4H7v1c0 1.8 1.3 3.2 3 3.5V8H8Zm8 0h-2v4.5c1.7-.3 3-1.7 3-3.5V8h-1Z"
+            />
+          </svg>
+        </span>
+        <span class="brand__text">Lichess Tournament Scheduler</span>
+      </button>
 
-  {#if !outdated}
-    {#if accessContext?.token && new Date(accessContext.token.expiry) > new Date(+new Date() + ONE_DAY)}
-      <div class="logout">
-        {userName}
-        <button type="button" on:click={handleLogout}>Logout</button>
-      </div>
-      <Router bind:this={router} token={accessContext.token.value} />
-    {:else}
-      <button type="button" on:click={handleLogin}>Login with Lichess</button>
+      {#if accessContext?.token && new Date(accessContext.token.expiry) > new Date(+new Date() + ONE_DAY)}
+        <div class="account-panel">
+          <div class="account-copy">
+            <strong>{userName}</strong>
+            <span>Lichess Variant Team Leader</span>
+          </div>
+          <button
+            type="button"
+            class="chrome-button account-action"
+            on:click={handleLogout}
+          >
+            Logout
+          </button>
+        </div>
+      {/if}
+    </header>
+
+    {#if !outdated}
+      {#if accessContext?.token && new Date(accessContext.token.expiry) > new Date(+new Date() + ONE_DAY)}
+        <Router bind:this={router} token={accessContext.token.value} />
+      {:else}
+        <div class="login-card">
+          <h1>Lichess Tournament Scheduler</h1>
+          <p>Sign in to manage tournament schedules for your teams.</p>
+          <button type="button" class="chrome-button" on:click={handleLogin}>
+            Login with Lichess
+          </button>
+        </div>
+      {/if}
     {/if}
-  {/if}
 
-  {#if error}
-    <div class="error">{error}</div>
-  {/if}
+    {#if error}
+      <div class="error error-card">{error}</div>
+    {/if}
+  </div>
 </Modal>
 
 <style lang="scss">
@@ -138,9 +171,131 @@
     @import './global.scss';
   }
 
-  .logout {
-    position: fixed;
-    top: 1em;
-    right: 1em;
+  .app-shell {
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.4rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(93, 107, 136, 0.2);
+    border-radius: 1rem;
+    background: rgba(16, 22, 31, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    color: #3b82f6;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .brand:hover {
+    text-decoration: none;
+    border-color: rgba(86, 123, 255, 0.4);
+  }
+
+  .brand__icon {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .brand__icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .brand__text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .account-panel {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+    padding: 0.85rem 1rem 0.85rem 1.25rem;
+    border: 1px solid rgba(93, 107, 136, 0.18);
+    border-radius: 1rem;
+    background: rgba(20, 24, 31, 0.88);
+  }
+
+  .account-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    text-align: right;
+  }
+
+  .account-copy strong {
+    font-size: 1rem;
+    color: #f4f4f5;
+    font-weight: 600;
+  }
+
+  .account-copy span {
+    font-size: 0.82rem;
+    color: #8c92a8;
+  }
+
+  .account-action {
+    min-width: 7.5rem;
+  }
+
+  .chrome-button {
+    border: 1px solid rgba(100, 108, 128, 0.18);
+    border-radius: 0.9rem;
+    background: #24262b;
+    color: #ece7e7;
+    padding: 0.88rem 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      transform 120ms ease;
+  }
+
+  .chrome-button:hover {
+    background: #2b2f36;
+    border-color: rgba(100, 133, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .login-card {
+    max-width: 38rem;
+    padding: 2.2rem;
+    border: 1px solid rgba(93, 107, 136, 0.18);
+    border-radius: 1.5rem;
+    background: rgba(20, 24, 31, 0.88);
+  }
+
+  .login-card h1 {
+    margin: 0 0 0.85rem;
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  .login-card p {
+    margin: 0 0 1.4rem;
+    color: #9398aa;
+  }
+
+  .error-card {
+    margin-top: 1.5rem;
   }
 </style>
