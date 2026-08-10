@@ -225,7 +225,6 @@ def update_link_to_next_arena(
         "minutes": arena["minutes"],
         "variant": arena["variant"],
         "description": format_description(desc, prev, nxt, name, at, nth),
-        "startDate": at * 1000,
     }
     if "minGames" in arena:
         data["conditions.nbRatedGame.nb"] = arena["minRatedGames"]["nb"]
