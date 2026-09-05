@@ -89,7 +89,11 @@ class Schedule:
                 raise ParseError(f"Invalid weekday: {scheduleDay % 10}")
             if scheduleDay % 100 // 10 > 4:
                 raise ParseError(f"Invalid weekday ordinal: {scheduleDay}")
+
         name = get_or_raise(j, "name", str)
+        if re.fullmatch(r"(?:[^\W_]|[\s:.,;'°ª\+-])+", name) is None:
+            raise ParseError(f"Name contains disallowed characters")
+
         long_name = re.sub(
             r"{weekOfMonth(?:\|(.*?))*}",
             lambda m: max(m.groups(), key=len, default="1"),
