@@ -9,6 +9,7 @@
   import Router from './Router.svelte';
 
   const ONE_DAY = 24 * 60 * 60 * 1_000;
+  const SCOPES = ['tournament:write', 'team:read'];
 
   const baseUrl = () => {
     const url = new URL(location.href);
@@ -20,15 +21,25 @@
     authorizationUrl: `${LICHESS_HOST}/oauth`,
     tokenUrl: `${LICHESS_HOST}/api/token`,
     clientId: 'tournament-scheduler',
-    scopes: ['tournament:write'],
+    scopes: SCOPES,
     redirectUrl: baseUrl(),
     onAccessTokenExpiry: (refreshAccessToken) => refreshAccessToken(),
     onInvalidGrant: (_retry) => {},
   });
 
   const loadAccessContext = (): AccessContext | null => {
-    const ctx = localStorage.getItem('token');
-    return ctx ? JSON.parse(ctx) : null;
+    const ctxJson = localStorage.getItem('token');
+    if (!ctxJson) {
+      return null;
+    }
+
+    const ctx = JSON.parse(ctxJson) as AccessContext;
+
+    if (!ctx.scopes?.includes('team:read')) {
+      return null;
+    }
+
+    return ctx;
   };
 
   const loadUsername = async (): Promise<string> => {
@@ -92,6 +103,7 @@
 
       if (await oauth.isReturningFromAuthServer()) {
         accessContext = await oauth.getAccessToken();
+        accessContext.scopes = SCOPES;
         localStorage.clear();
         localStorage.setItem('token', JSON.stringify(accessContext));
         history.pushState(null, '', baseUrl());
