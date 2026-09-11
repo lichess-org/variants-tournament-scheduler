@@ -46,12 +46,8 @@ class Token:
     def expired(self) -> bool:
         return self.expires is not None and self.expires < time() - 24 * 60 * 60
 
-    def is_valid_msg_token_for_team(self, team: str) -> bool:
-        return (
-            not self.expired
-            and self.allows_teams
-            and team in leader_teams(self.userId, self.token)
-        )
+    def is_valid_msg_token(self) -> bool:
+        return not self.expired and self.allows_teams
 
 
 def verify_token(t: str) -> Optional[Token]:

@@ -133,7 +133,7 @@ def setToken(team: str) -> Any:
 
     vToken = api.verify_token(token)
 
-    if not vToken or not vToken.is_valid_msg_token_for_team(team):
+    if not vToken or not vToken.is_valid_msg_token():
         abort(400, description="Invalid token")
 
     with Db() as db:

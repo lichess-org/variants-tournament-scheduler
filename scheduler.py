@@ -122,7 +122,7 @@ class SchedulerThread(Thread):
                 continue
 
             vToken = api.verify_token(token)
-            if not vToken or not vToken.is_valid_msg_token_for_team(msg.team):
+            if not vToken or not vToken.is_valid_msg_token():
                 logger.warning("Bad token")
                 with Db() as db:
                     db.mark_bad_token(msg.team, token)
