@@ -91,9 +91,6 @@ class Schedule:
                 raise ParseError(f"Invalid weekday ordinal: {scheduleDay}")
 
         name = get_or_raise(j, "name", str)
-        if re.fullmatch(r"(?:[^\W_]|[\s:.,;'°ª\+-])+", name) is None:
-            raise ParseError(f"Name contains disallowed characters")
-
         long_name = re.sub(
             r"{weekOfMonth(?:\|(.*?))*}",
             lambda m: max(m.groups(), key=len, default="1"),
@@ -110,7 +107,9 @@ class Schedule:
             ),
         )
         if len(long_name) > 30:
-            raise ParseError("The tournament is longer than 30 characters")
+            raise ParseError("The tournament name is longer than 30 characters")
+        if re.fullmatch(r"(?:[^\W_]|[\s:.,;'°ª\+-])+", long_name) is None:
+            raise ParseError(f"Tournament name contains disallowed characters")
 
         teamBattleTeams = get_opt_or_raise(j, "teamBattleTeams", str)
         if teamBattleTeams and not extract_team_battle_teams(teamBattleTeams):
