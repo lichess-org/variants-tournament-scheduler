@@ -24,6 +24,10 @@ docker build . -t lichess-tournament-scheduler
 docker run --rm -it lichess-tournament-scheduler
 ```
 
+## Deployment
+
+A GitHub workflow automatically builds and deploys a Docker image when `master` changes.
+
 ## License
 
 All the code in this repository is in the public domain. Or if you prefer, you may also use it under the [MIT license](LICENSE-MIT) or [CC0 license](LICENSE-CC0).
