@@ -185,9 +185,12 @@ def edit() -> str:
     except ParseError as e:
         abort(400, description=str(e))
 
-    user.assert_for_team(schedule.team)
-
     with Db() as db:
+        team = db.team_of_schedule(schedule.id)
+        if team is None or team != schedule.team:
+            abort(404)
+        user.assert_for_team(team)
+
         db.update_schedule(schedule)
 
         if not update_created:
