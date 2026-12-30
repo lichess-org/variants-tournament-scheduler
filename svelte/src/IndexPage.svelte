@@ -47,9 +47,16 @@
   })();
 
   const loadCreatedForTeam = async (team: string) => {
+    loadingCreated = new Set(loadingCreated.add(team));
+
     const createdIds = (await createdIdsPromise)[team];
 
-    if (!createdIds) return;
+    if (!createdIds) {
+      createdArenas[team] = [];
+      loadingCreated.delete(team);
+      loadingCreated = new Set(loadingCreated);
+      return;
+    }
     // if (
     //   createdArenas[team] &&
     //   createdIds.every((id) =>
@@ -84,6 +91,8 @@
       }
     }
     createdArenas[team] = arenas;
+    loadingCreated.delete(team);
+    loadingCreated = new Set(loadingCreated);
     // localStorage.setItem('cachedCreatedArenas', JSON.stringify(createdArenas));
   };
 
@@ -176,7 +185,6 @@
 {:else}
   <div class="dashboard-shell">
     {#each teams as [team, schedules], i}
-      {@const arenas = createdArenas[team] ?? []}
       {@const tokenState = tokenStates.get(team)}
 
       <section class="team-panel">
@@ -213,7 +221,8 @@
           {/if}
         </div>
 
-        {#if loadingCreated.has(team) || arenas.length > 0}
+        {#if loadingCreated.has(team) || createdArenas[team] || !showCreatedLoadingBtn}
+          {@const arenas = createdArenas[team] ?? []}
           {@const loading = loadingCreated.has(team)}
           <div class="table-card">
             <div class="table-card__header">
