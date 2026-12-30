@@ -126,11 +126,7 @@
 <Modal>
   <div class="app-shell">
     <header class="topbar">
-      <button
-        type="button"
-        class="brand"
-        on:click={() => router?.gotoIndex()}
-      >
+      <button type="button" class="brand" on:click={() => router?.gotoIndex()}>
         <span class="brand__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" role="presentation">
             <path
@@ -184,8 +180,9 @@
   }
 
   .app-shell {
-    max-width: 1360px;
+    max-width: 1600px;
     margin: 0 auto;
+    padding: 1rem;
   }
 
   .topbar {
@@ -200,7 +197,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.9rem;
-    padding: 1rem 1.25rem;
+    padding: 0.75rem 1.25rem;
     border: 1px solid rgba(93, 107, 136, 0.2);
     border-radius: 1rem;
     background: rgba(16, 22, 31, 0.9);
@@ -239,10 +236,6 @@
     align-items: center;
     gap: 1rem;
     margin-left: auto;
-    padding: 0.85rem 1rem 0.85rem 1.25rem;
-    border: 1px solid rgba(93, 107, 136, 0.18);
-    border-radius: 1rem;
-    background: rgba(20, 24, 31, 0.88);
   }
 
   .account-copy {

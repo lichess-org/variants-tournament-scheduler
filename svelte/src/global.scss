@@ -18,6 +18,10 @@
   --danger: #d66a6a;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   min-height: 100vh;
   font-family: 'Avenir Next', 'Helvetica Neue', 'Segoe UI', sans-serif;
@@ -30,7 +34,6 @@ body {
     ),
     radial-gradient(circle at top left, rgba(32, 35, 44, 0.4), transparent 32%),
     linear-gradient(180deg, #121212 0%, #101011 100%);
-  padding: 1.4rem 2rem 2.4rem;
 }
 
 a {

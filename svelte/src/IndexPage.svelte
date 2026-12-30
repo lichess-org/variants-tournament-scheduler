@@ -28,6 +28,7 @@
   let createdArenas: { [team: string]: TeamArena[] } = {};
   let tokenStates: Map<string, TokenState> = new Map();
   let showCreatedLoadingBtn = false;
+  let loadingCreated = new Set<string>();
 
   // {
   //   const arenas = localStorage.getItem('cachedCreatedArenas');
@@ -175,7 +176,7 @@
 {:else}
   <div class="dashboard-shell">
     {#each teams as [team, schedules], i}
-      {@const arenas = createdArenas[team]}
+      {@const arenas = createdArenas[team] ?? []}
       {@const tokenState = tokenStates.get(team)}
 
       <section class="team-panel">
@@ -195,7 +196,9 @@
           {:else if tokenState && tokenState.user}
             <span>
               Team messages for this team are currently being sent from
-              <a href={`${LICHESS_HOST}/@/${tokenState.user}`}>@{tokenState.user}</a>
+              <a href={`${LICHESS_HOST}/@/${tokenState.user}`}
+                >@{tokenState.user}</a
+              >
             </span>
             <button type="button" on:click={() => showSetTokenDialog(team)}>
               Change
@@ -210,18 +213,23 @@
           {/if}
         </div>
 
-        {#if arenas && arenas.length > 0}
+        {#if loadingCreated.has(team) || arenas.length > 0}
+          {@const loading = loadingCreated.has(team)}
           <div class="table-card">
             <div class="table-card__header">
               <h3>Created tournaments</h3>
-              <span class="table-count">{arenas.length} total</span>
+              {#if loading}
+                <span class="table-count">Loading...</span>
+              {:else}
+                <span class="table-count">{arenas.length} total</span>
+              {/if}
             </div>
             <table class="overview-table overview-table--created">
               <thead>
                 <tr>
                   <th>Name</th>
                   <th>Variant</th>
-                  <th>Time control</th>
+                  <th>Time</th>
                   <th>Duration</th>
                   <th>Starts</th>
                   <th>Status</th>
@@ -240,7 +248,9 @@
                         >
                           {arena.fullName}
                         </a>
-                        <small>{arena.teamBattle ? 'Team battle' : 'Arena format'}</small>
+                        <small
+                          >{arena.teamBattle ? 'Team battle' : 'Arena'}</small
+                        >
                       </div>
                     </td>
                     <td>{arena.variant.name}</td>
@@ -279,7 +289,10 @@
             <div class="empty-state">
               <div>
                 <h3>Created tournaments</h3>
-                <p>Load the upcoming arenas already created for this team.</p>
+                <p>
+                  Load the upcoming arenas already created for this team to edit
+                  or cancel them.
+                </p>
               </div>
               <button type="button" on:click={() => loadCreatedForTeam(team)}>
                 Load created
@@ -290,7 +303,7 @@
 
         <div class="table-card">
           <div class="table-card__header">
-            <h3>Scheduled tournaments</h3>
+            <h3>Scheduled tournament series</h3>
             <span class="table-count">{schedules.length} total</span>
           </div>
           <table class="overview-table">
@@ -298,7 +311,7 @@
               <tr>
                 <th>Name</th>
                 <th>Variant</th>
-                <th>Time control</th>
+                <th>Time</th>
                 <th>Duration</th>
                 <th>Schedule</th>
                 <th>From</th>
@@ -312,12 +325,18 @@
                   <td>
                     <div class="name-cell">
                       <span>{schedule.name}</span>
-                      <small>{schedule.teamBattleTeams ? 'Team battle' : 'Arena format'}</small>
+                      <small
+                        >{schedule.teamBattleTeams
+                          ? 'Team battle'
+                          : 'Arena'}</small
+                      >
                     </div>
                   </td>
                   <td>{VARIANT_NAMES[schedule.variant]}</td>
                   <td>
-                    <span class="time-chip">{schedule.clock}+{schedule.increment}</span>
+                    <span class="time-chip"
+                      >{schedule.clock}+{schedule.increment}</span
+                    >
                   </td>
                   <td>{formatDuration(schedule.minutes)}</td>
                   <td>
@@ -354,7 +373,7 @@
           class="primary-action"
           on:click={() => gotoCreateSchedule(team)}
         >
-          Schedule new tournament
+          Schedule new tournament series
         </button>
       </section>
 
@@ -503,7 +522,12 @@
   .team-separator {
     height: 1px;
     margin: 0.5rem 0 0.25rem;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent
+    );
   }
 
   @media (max-width: 960px) {

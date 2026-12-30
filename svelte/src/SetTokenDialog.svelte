@@ -16,7 +16,7 @@ Log into the Lichess account that should send the messages, then visit
 <br />
 
 <label for="token">Token:</label>
-<input type="text" name="token" bind:value={token} />
+<input type="text" id="token" name="token" bind:value={token} />
 
 <br />
 <br />
@@ -26,5 +26,9 @@ Log into the Lichess account that should send the messages, then visit
 <style>
   h2 {
     margin-top: 0;
+  }
+
+  input {
+    width: 400px;
   }
 </style>
