@@ -120,230 +120,240 @@
   </h2>
 
   <form bind:this={form} class="editor-form">
-    <table class="form-table editor-table">
+    <table class="form-table editor-table editor-table--details">
       <tr class="row-full">
-      <td>Team:</td>
-      <td>
-        <a href="https://lichess.org/team/{team}" target="_blank">{team}</a>
-      </td>
-    </tr>
-    <tr class="row-full">
-      <td>Name:</td>
-      <td>
-        <input type="text" bind:value={name} maxlength="30" required />
-        {isTeamBattle ? 'Team Battle' : 'Arena'}
-      </td>
-    </tr>
-    <tr class="row-full">
-      <td>Description:<br />(optional)</td>
-      <td><textarea cols="30" rows="5" bind:value={description} /></td>
-    </tr>
-    <tr class="compact-row">
-      <td>Start (UTC):</td>
-      <td><input type="datetime-local" bind:value={startTime} /></td>
-    </tr>
-    <tr class="compact-row">
-      <td>Initial clock:</td>
-      <td>
-        <select bind:value={clock} required>
-          {#each [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
-            <option value={x}>{x}</option>
-          {/each}
-        </select>
-        minute(s)
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Increment:</td>
-      <td>
-        <select bind:value={increment} required>
-          {#each [0, 1, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
-            <option value={x}>{x}</option>
-          {/each}
-        </select>
-        second(s)
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Duration:</td>
-      <td>
-        <select bind:value={minutes} required>
-          {#each [20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 110, 120, 150, 180, 210, 240, 270, 300, 330, 360, 420, 480, 540, 600, 720] as x}
-            <option value={x}>{x}</option>
-          {/each}
-        </select>
-        minute(s)
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Variant:</td>
-      <td>
-        <select bind:value={variant}>
-          {#each Object.entries(VARIANT_NAMES) as [key, name]}
-            <option value={key}>{name}</option>
-          {/each}
-        </select>
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Rated:</td>
-      <td><input type="checkbox" bind:checked={rated} /></td>
-    </tr>
-    {#if variant === 'standard'}
-      <tr class="row-full">
-        <td>FEN (optional):</td>
+        <td>Team:</td>
         <td>
-          <input type="text" name="position" size="60" bind:value={position} />
+          <a href="https://lichess.org/team/{team}" target="_blank">{team}</a>
         </td>
       </tr>
-    {/if}
-    <tr class="compact-row">
-      <td>Berserkable:</td>
-      <td><input type="checkbox" bind:checked={berserkable} /></td>
-    </tr>
-    <tr class="compact-row">
-      <td>Streakable:</td>
-      <td><input type="checkbox" bind:checked={streakable} /></td>
-    </tr>
-    <tr class="compact-row">
-      <td>Min rating:</td>
-      <td>
-        <input type="checkbox" bind:checked={minRatingEnabled} />
-        <input
-          type="number"
-          min="600"
-          max="3000"
-          step="1"
-          disabled={!minRatingEnabled}
-          bind:value={minRating}
-        />
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Max rating:</td>
-      <td>
-        <input type="checkbox" bind:checked={maxRatingEnabled} />
-        <input
-          type="number"
-          min="600"
-          max="3000"
-          step="1"
-          disabled={!maxRatingEnabled}
-          bind:value={maxRating}
-        />
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Min rated games:</td>
-      <td>
-        <input type="checkbox" bind:checked={minGamesEnabled} />
-        <input
-          type="number"
-          min="0"
-          max="9999"
-          step="1"
-          disabled={!minGamesEnabled}
-          bind:value={minGames}
-        />
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Min account age:</td>
-      <td>
-        <select bind:value={minAccountAgeInDays}>
-          <option value={0}>0 days / No restriction</option>
-          <option value={1}>1 day</option>
-          <option value={3}>3 days</option>
-          <option value={7}>1 week (7 days)</option>
-          <option value={14}>2 weeks (14 days)</option>
-          <option value={30}>1 month (30 days)</option>
-          <option value={60}>2 months (60 days)</option>
-          <option value={90}>3 months (90 days)</option>
-          <option value={180}>6 months (180 days)</option>
-          <option value={365}>1 year (365 days)</option>
-          <option value={365 * 2}>2 years (730 days)</option>
-          <option value={365 * 3}>3 years (1095 days)</option>
-        </select>
-      </td>
-    </tr>
-    <tr class="compact-row">
-      <td>Allow Bots:</td>
-      <td><input type="checkbox" bind:checked={allowBots} /></td>
-    </tr>
-    {#if isTeamBattle}
       <tr class="row-full">
-        <td>Teams:</td>
+        <td>Name:</td>
         <td>
-          <small>(one per line, first part must be the team id)</small><br />
-          <textarea cols="30" rows="5" bind:value={teamBattleTeams} required />
+          <input type="text" bind:value={name} maxlength="30" required />
+          {isTeamBattle ? 'Team Battle' : 'Arena'}
+        </td>
+      </tr>
+      <tr class="row-full">
+        <td>Description:<br />(optional)</td>
+        <td><textarea cols="30" rows="5" bind:value={description} /></td>
+      </tr>
+      <tr class="compact-row">
+        <td>Start (UTC):</td>
+        <td><input type="datetime-local" bind:value={startTime} /></td>
+      </tr>
+      <tr class="compact-row">
+        <td>Initial clock:</td>
+        <td>
+          <select bind:value={clock} required>
+            {#each [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
+              <option value={x}>{x}</option>
+            {/each}
+          </select>
+          minute(s)
         </td>
       </tr>
       <tr class="compact-row">
-        <td>Leaders:</td>
+        <td>Increment:</td>
         <td>
+          <select bind:value={increment} required>
+            {#each [0, 1, 2, 3, 4, 5, 6, 7, 10, 15, 20, 25, 30, 40, 50, 60] as x}
+              <option value={x}>{x}</option>
+            {/each}
+          </select>
+          second(s)
+        </td>
+      </tr>
+      <tr class="compact-row">
+        <td>Duration:</td>
+        <td>
+          <select bind:value={minutes} required>
+            {#each [20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 110, 120, 150, 180, 210, 240, 270, 300, 330, 360, 420, 480, 540, 600, 720] as x}
+              <option value={x}>{x}</option>
+            {/each}
+          </select>
+          minute(s)
+        </td>
+      </tr>
+      <tr class="compact-row">
+        <td>Variant:</td>
+        <td>
+          <select bind:value={variant}>
+            {#each Object.entries(VARIANT_NAMES) as [key, name]}
+              <option value={key}>{name}</option>
+            {/each}
+          </select>
+        </td>
+      </tr>
+      <tr class="compact-row">
+        <td>Rated:</td>
+        <td><input type="checkbox" bind:checked={rated} /></td>
+      </tr>
+      {#if variant === 'standard'}
+        <tr class="row-full">
+          <td>FEN (optional):</td>
+          <td>
+            <input
+              type="text"
+              name="position"
+              size="60"
+              bind:value={position}
+            />
+          </td>
+        </tr>
+      {/if}
+      <tr class="compact-row">
+        <td>Berserkable:</td>
+        <td><input type="checkbox" bind:checked={berserkable} /></td>
+      </tr>
+      <tr class="compact-row">
+        <td>Streakable:</td>
+        <td><input type="checkbox" bind:checked={streakable} /></td>
+      </tr>
+      <tr class="compact-row">
+        <td>Min rating:</td>
+        <td>
+          <input type="checkbox" bind:checked={minRatingEnabled} />
           <input
             type="number"
-            min="1"
-            max="1000"
+            min="600"
+            max="3000"
             step="1"
-            bind:value={teamBattleLeaders}
-            required
+            disabled={!minRatingEnabled}
+            bind:value={minRating}
           />
         </td>
       </tr>
-    {/if}
-    <tr class="row-full">
-      <td> Message: </td>
-      <td>
-        <input type="checkbox" bind:checked={msgEnabled} />
-        <small>
-          (send reminder team message before the tournament starts)
-        </small>
-      </td>
-    </tr>
-    {#if msgEnabled}
-      {#if tokenUser}
+      <tr class="compact-row">
+        <td>Max rating:</td>
+        <td>
+          <input type="checkbox" bind:checked={maxRatingEnabled} />
+          <input
+            type="number"
+            min="600"
+            max="3000"
+            step="1"
+            disabled={!maxRatingEnabled}
+            bind:value={maxRating}
+          />
+        </td>
+      </tr>
+      <tr class="compact-row">
+        <td>Min rated games:</td>
+        <td>
+          <input type="checkbox" bind:checked={minGamesEnabled} />
+          <input
+            type="number"
+            min="0"
+            max="9999"
+            step="1"
+            disabled={!minGamesEnabled}
+            bind:value={minGames}
+          />
+        </td>
+      </tr>
+      <tr class="compact-row">
+        <td>Min account age:</td>
+        <td>
+          <select bind:value={minAccountAgeInDays}>
+            <option value={0}>0 days / No restriction</option>
+            <option value={1}>1 day</option>
+            <option value={3}>3 days</option>
+            <option value={7}>1 week (7 days)</option>
+            <option value={14}>2 weeks (14 days)</option>
+            <option value={30}>1 month (30 days)</option>
+            <option value={60}>2 months (60 days)</option>
+            <option value={90}>3 months (90 days)</option>
+            <option value={180}>6 months (180 days)</option>
+            <option value={365}>1 year (365 days)</option>
+            <option value={365 * 2}>2 years (730 days)</option>
+            <option value={365 * 3}>3 years (1095 days)</option>
+          </select>
+        </td>
+      </tr>
+      <tr class="compact-row">
+        <td>Allow Bots:</td>
+        <td><input type="checkbox" bind:checked={allowBots} /></td>
+      </tr>
+      {#if isTeamBattle}
         <tr class="row-full">
-          <td>Sender:</td>
-          <td><a href={`${LICHESS_HOST}/@/${tokenUser}`}>@{tokenUser}</a></td>
-        </tr>
-      {:else}
-        <tr class="row-full">
-          <td />
+          <td>Teams:</td>
           <td>
-            <span class="error">
-              This team does not have a valid message token set up
-            </span>
-            <button type="button" on:click={() => showSetTokenDialog(team)}>
-              Set a token
-            </button>
+            <small>(one per line, first part must be the team id)</small><br />
+            <textarea
+              cols="30"
+              rows="5"
+              bind:value={teamBattleTeams}
+              required
+            />
+          </td>
+        </tr>
+        <tr class="compact-row">
+          <td>Leaders:</td>
+          <td>
+            <input
+              type="number"
+              min="1"
+              max="1000"
+              step="1"
+              bind:value={teamBattleLeaders}
+              required
+            />
           </td>
         </tr>
       {/if}
       <tr class="row-full">
-        <td />
+        <td> Message: </td>
         <td>
-          <input
-            type="number"
-            bind:value={msgMinutesBefore}
-            min="10"
-            required
-          />
-          minutes before start
-          <br />
-          <br />
-          <textarea cols="60" rows="10" bind:value={msgTemplate} required />
-          <br />
+          <input type="checkbox" bind:checked={msgEnabled} />
           <small>
-            Use <code>{'{link}'}</code> to insert a link to the tournament.
-            <br />
-            The message will be sent from the account currently logged in on this
-            site.
+            (send reminder team message before the tournament starts)
           </small>
         </td>
       </tr>
-    {/if}
-  </table>
+      {#if msgEnabled}
+        {#if tokenUser}
+          <tr class="row-full">
+            <td>Sender:</td>
+            <td><a href={`${LICHESS_HOST}/@/${tokenUser}`}>@{tokenUser}</a></td>
+          </tr>
+        {:else}
+          <tr class="row-full">
+            <td />
+            <td>
+              <span class="error">
+                This team does not have a valid message token set up
+              </span>
+              <button type="button" on:click={() => showSetTokenDialog(team)}>
+                Set a token
+              </button>
+            </td>
+          </tr>
+        {/if}
+        <tr class="row-full">
+          <td />
+          <td>
+            <input
+              type="number"
+              bind:value={msgMinutesBefore}
+              min="10"
+              required
+            />
+            minutes before start
+            <br />
+            <br />
+            <textarea cols="60" rows="10" bind:value={msgTemplate} required />
+            <br />
+            <small>
+              Use <code>{'{link}'}</code> to insert a link to the tournament.
+              <br />
+              The message will be sent from the account currently logged in on this
+              site.
+            </small>
+          </td>
+        </tr>
+      {/if}
+    </table>
     <div class="editor-actions">
       <button type="button" class="primary-action" on:click={handleSave}>
         Save
